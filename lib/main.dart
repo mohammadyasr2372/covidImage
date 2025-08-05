@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:projectco/diagnosis_page.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:projectco/up_load_image.dart';
 
 
 void main() async {
@@ -27,9 +26,8 @@ class MyApp extends StatelessWidget {
         locale: context.locale,
         title: 'Flutter Demo',
        
-        home:  UpLoadImage()
+        home:  DiagnosisPage()
       
     );
   }
 }
-// todo : add 
