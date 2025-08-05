@@ -4,14 +4,12 @@ import 'package:projectco/question_data_model.dart';
 import 'package:projectco/question_widget.dart';
 
 
-// Stateful widget for the diagnosis page
 class DiagnosisPage extends StatefulWidget {
   @override
   _DiagnosisPageState createState() => _DiagnosisPageState();
 }
 
 class _DiagnosisPageState extends State<DiagnosisPage> {
-  // Initial list with the first question
   List<QuestionData> questions = [
     QuestionData(
       questionText: 'What is the nature of the pain?',
@@ -27,7 +25,6 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
     ),
   ];
 
-  // Function to determine the next question based on the current question and answer
   QuestionData? getNextQuestion(String currentQuestion, String selectedAnswer) {
     if (currentQuestion == 'What is the nature of the pain?') {
       if (selectedAnswer == 'Pressing pain') {
@@ -120,7 +117,7 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
         );
       }
     }
-    return null; // No next question means the path ends
+    return null; 
   }
 
   @override
@@ -154,7 +151,6 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            // List of questions
             Expanded(
               child: ListView.builder(
                 itemCount: questions.length,
@@ -164,11 +160,9 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
                     onAnswerChanged: (newAnswer) {
                       setState(() {
                         questions[index].selectedAnswer = newAnswer;
-                        // Remove all subsequent questions if answer changes
                         if (index < questions.length - 1) {
                           questions = questions.sublist(0, index + 1);
                         }
-                        // Add next question if there is one
                         if (newAnswer.isNotEmpty) {
                           QuestionData? nextQuestion = getNextQuestion(
                               questions[index].questionText, newAnswer);
@@ -188,7 +182,6 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
               ),
             ),
             SizedBox(height: 20),
-            // Show Finish button when the last question is answered and no next question exists
             if (questions.isNotEmpty &&
                 questions.last.selectedAnswer.isNotEmpty &&
                 getNextQuestion(questions.last.questionText,
@@ -196,13 +189,11 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
                     null)
               ElevatedButton(
                 onPressed: () {
-                  // Collect answers
                   Map<String, dynamic> answers = {};
                   for (int i = 0; i < questions.length; i++) {
                     answers['question_$i'] = questions[i].selectedAnswer;
                     answers['cf_question_$i'] = questions[i].certainty;
                   }
-                  // Show summary dialog
                   showDialog(
                     context: context,
                     builder: (context) => AlertDialog(

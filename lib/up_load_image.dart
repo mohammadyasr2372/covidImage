@@ -10,7 +10,7 @@ import 'package:animated_background/animated_background.dart';
 
 
 const Color primaryColor = Colors.blue;
-const Color backgroundColor = Color(0xFFE3F2FD); // Light blue
+const Color backgroundColor = Color(0xFFE3F2FD); 
 const Color successColor = Colors.lightBlueAccent;
 const Color errorColor = Colors.redAccent;
 const Color boxShadowColor = Colors.black12;

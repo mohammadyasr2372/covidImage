@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:projectco/question_data_model.dart';
 
-// Stateful widget for each question
 class QuestionWidget extends StatefulWidget {
   final QuestionData questionData;
   final Function(String) onAnswerChanged;
@@ -34,7 +33,6 @@ class _QuestionWidgetState extends State<QuestionWidget> {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 10),
-            // Radio buttons for options
             ...widget.questionData.options.map((option) => RadioListTile(
                   title: Text(option.tr()),
                   value: option,
@@ -47,7 +45,6 @@ class _QuestionWidgetState extends State<QuestionWidget> {
                   },
                 )),
             SizedBox(height: 10),
-            // Certainty slider
             Text('Certainty Level:'.tr()),
             Slider(
               value: widget.questionData.certainty,
